@@ -1,0 +1,9 @@
+data/
+*.pem
+*.key
+.env
+.cdsapirc
+credentials.json
+*secret*
+__pycache__/
+.ipynb_checkpoints/
