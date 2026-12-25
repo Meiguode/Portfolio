@@ -9,3 +9,5 @@
 - **Ran:** Completed `earthengine authenticate` via Chrome; created dedicated SSH key `~/.ssh/id_ed25519_meiguode` with `github-meiguode` alias and verified `Meiguode` auth.
 - **Broke:** `ssh -T github-meiguode` initially hit `Permission denied (publickey)` before the key was active/matched; direct `-i` test succeeded.
 - **Decided:** Keep `~/.ssh/id_ed25519` untouched for the other GitHub account; route `portfolio` through `github-meiguode`.
+
+- 2026-12-25: Completed `05_stretch_engineering.py` (10,000-trial Monte Carlo rig moves, Morison storm-load proxy, clay penetration range, and sand-over-clay punch-through screen). Explicitly logged that the Morison and punch-through files are screening proxies—not certified ISO 19905-1 or Marine Warranty Surveyor (MWS) sign-offs—and that ERA5 lacks local buoy or altimeter validation.

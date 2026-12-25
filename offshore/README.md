@@ -18,5 +18,7 @@ Screening workflow built on ERA5 hourly hindcasts (1990–2025; 315,576 rows, 0 
 - **Forecasting & uncertainty:** LightGBM beats persistence across 6–72 h, but global split-conformal intervals under-cover in Jun–Aug (~71–82% at 48 h vs. 90% nominal), motivating month-conditional calibration in future iterations.
 
 ## Scope & Limitations
-- Screening tool only—not an operational forecast or certified marine warranty / geotechnical design.
-- Stretch Morison drag and spudcan bearing outputs are uncalibrated illustrative proxies.
+- Screening study only: not an operational forecast or a certified ISO 19905-1 assessment or Marine Warranty Surveyor (MWS) sign-off.
+- `stretch_storm_loads_iso_proxy.csv` and `stretch_punch_through_screen.csv` are simplified screening proxies (single-cylinder Airy/Morison wave load, assumed `40 m` depth, `4 m` cylinder, `Cd = 1.0`, `Cm = 1.8`, `H_max = 1.86 * Hs_100`; simplified clay bearing and sand-over-clay punch-through checks without multi-leg wake shielding, dynamic amplification, marine growth, or site-specific CPT/borehole logs).
+- ERA5 is coarse near shore, smooths local squalls, and lacks local buoy or satellite altimeter validation in this repository.
+
