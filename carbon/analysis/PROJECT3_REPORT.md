@@ -8,15 +8,15 @@
 - **Grid Study:** Coarse, medium, and fine (`407.30 s`, timestep chopping + 9 CNV relaxations) completed; seal/dissolution metrics converge monotonically toward fine while `p1`/`p2` show non-monotonic medium behavior.
 - **Published Benchmark Check (Step 4):** Built-in `pyopmspe11 -c spe11b` plots generated (`spe11b_performance.png`, `spe11b_performance_detailed.png`, `spe11b_sparse_data.png`). *Action item:* digitize/overlay published SPE11B Case B reference curves if external quantitative parity is required for a reviewer.
 - **LHS Ensemble (200 runs):** `200/200` succeeded (`failed=0`), mean wall time `14.89 s` (total `~49.6 min`).
-- **Leakage Fraction:** min `2.26%`, P10 `2.95%`, median `4.57%`, P90 `7.03%`, max `9.42%`.
-- **LightGBM Surrogate (30 unseen runs, grouped by run):** R² = `0.9265`, RMSE = `0.00375`, MAE = `0.00232`.
+- **Leakage Fraction:** min `0.30%`, P10 `0.47%`, median `0.74%`, P90 `1.20%`, max `1.66%`.
+- **LightGBM Surrogate (30 unseen runs, grouped by run):** R² = `0.9257`, RMSE = `0.00069`, MAE = `0.00055`.
 
 ## Top Permutation Importance Drivers
-- `perm_mult_f5`: `1.0952`
-- `perm_mult_f1`: `0.9784`
-- `poro_mult`: `0.0633`
-- `inj_mult`: `0.0510`
-- `perm_mult_f7`: `0.0126`
+- `perm_mult_f1`: `0.9503`
+- `perm_mult_f5`: `0.5895`
+- `poro_mult`: `0.2592`
+- `inj_mult`: `0.0629`
+- `perm_mult_f2`: `0.0094`
 
 ## Remaining Stretch Items
 - Scale LHS from 200 to 500–1,000 runs (only if wall-clock budget allows).

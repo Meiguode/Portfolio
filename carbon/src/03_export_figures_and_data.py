@@ -1,8 +1,29 @@
+import tomllib
 import csv
 import json
 import shutil
 from pathlib import Path
 import numpy as np
+
+def _injected_co2_kg(row: dict, fallback_seal: float) -> float:
+    toml_raw = row.get("toml_path", "")
+    if not toml_raw:
+        return max(fallback_seal, 1.0)
+    toml_path = Path(toml_raw)
+    if not toml_path.exists():
+        return max(fallback_seal, 1.0)
+    cfg = tomllib.loads(toml_path.read_text())
+    sec = 365.25 * 86400.0
+    total_mass = sum(
+        float(inj_row[0])
+        * sec
+        * (
+            float(inj_row[3]) * (int(inj_row[2]) == 1)
+            + float(inj_row[6]) * (int(inj_row[5]) == 1)
+        )
+        for inj_row in cfg.get("inj", [])
+    )
+    return total_mass if total_mass > 0 else max(fallback_seal, 1.0)
 
 carbon_root = Path("/home/dollars/portfolio/carbon")
 manifest_path = carbon_root / "runs/lhs_200/manifest.csv"
@@ -36,12 +57,7 @@ for r in rows:
         last = list(csv.DictReader(f))[-1]
     cols = {k.strip(): float(v) for k, v in last.items() if v not in ("", None)}
     seal = cols.get("sealTot [kg]", float(r["seal_tot_kg"]))
-    total_mass = sum(
-        cols.get(k, 0.0)
-        for k in ("mobA [kg]", "immA [kg]", "dissA [kg]", "mobB [kg]", "immB [kg]", "dissB [kg]", "sealTot [kg]")
-    )
-    if total_mass <= 0:
-        total_mass = max(seal, 1.0)
+    total_mass = _injected_co2_kg(r, seal)
     X.append([float(r[c]) for c in feature_cols])
     y.append(seal / total_mass)
 
