@@ -7,3 +7,10 @@ credentials.json
 *secret*
 __pycache__/
 .ipynb_checkpoints/
+
+
+data/raw/
+data/processed/
+*.tif
+*.nc
+*.zip
