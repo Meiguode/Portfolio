@@ -70,8 +70,8 @@ def build_toml(base_text: str, rock_rows: list[list[float]], inj_rows: list[list
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-toml", type=Path, default=Path("/home/dollars/portfolio/carbon/pyopmspe11/examples/spe11b.toml"))
-    ap.add_argument("--out-dir", type=Path, default=Path("/home/dollars/portfolio/carbon/runs/lhs_200"))
+    ap.add_argument("--base-toml", type=Path, default=Path(__file__).resolve().parents[1] / "/pyopmspe11/examples/spe11b.toml"))
+    ap.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parents[1] / "/runs/lhs_200"))
     ap.add_argument("--n-samples", type=int, default=200)
     ap.add_argument("--seed", type=int, default=20261229)
     ap.add_argument("--run-sim", action="store_true")

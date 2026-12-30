@@ -1,0 +1,16 @@
+{
+  "annual_medians_csv": "/home/dollars/portfolio/data/processed/coastal/ibeno_25km_qc/trends_hindcast/ibeno_annual_medians.csv",
+  "rates_csv": "/home/dollars/portfolio/data/processed/coastal/ibeno_25km_qc/trends_hindcast/ibeno_transect_rates.csv",
+  "hindcast_csv": "/home/dollars/portfolio/data/processed/coastal/ibeno_25km_qc/trends_hindcast/ibeno_hindcast_skill.csv",
+  "transects_total": 262,
+  "transects_rate_ready": 262,
+  "transects_flagged_uncertain": 0,
+  "hindcast_evaluated_transects": 262,
+  "hindcast_median_rmse_ols_m": 24.11,
+  "hindcast_median_rmse_theil_sen_m": 21.91,
+  "hindcast_median_rmse_gbm_m": 28.38,
+  "hindcast_median_rmse_persistence_m": 26.98,
+  "gbm_wins_count": 43,
+  "gbm_extrapolation_caveat": "Tree-based GBM with calendar year as a feature cannot extrapolate trends beyond the training range; predict yearly change (dy/dt) or keep Theil-Sen as primary.",
+  "disclaimer": "Screening-level shoreline analysis; not a coastal engineering or design assessment."
+}

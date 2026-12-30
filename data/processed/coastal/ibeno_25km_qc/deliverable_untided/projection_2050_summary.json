@@ -1,0 +1,11 @@
+{
+  "target_year": 2050,
+  "model_kept": "Theil-Sen (GBM dropped: 28.36 m vs 21.91 m median hindcast RMSE)",
+  "band_gpkg": "/home/dollars/portfolio/data/processed/coastal/ibeno_25km_qc/projection_2050/ibeno_2050_band.gpkg",
+  "median_2050_band_width_m": 49.9,
+  "osm_exposure": {
+    "roads_intersected": null,
+    "places_intersected": null
+  },
+  "disclaimer": "Screening-level shoreline projection; not a coastal engineering or design assessment."
+}

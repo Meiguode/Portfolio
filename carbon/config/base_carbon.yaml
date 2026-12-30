@@ -1,0 +1,5 @@
+study_area: niger_delta_ibeno
+start_year: 1990
+end_year: 2025
+crs: EPSG:32632
+outputs_dir: data/processed/carbon

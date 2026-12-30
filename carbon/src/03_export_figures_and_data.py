@@ -25,7 +25,7 @@ def _injected_co2_kg(row: dict, fallback_seal: float) -> float:
     )
     return total_mass if total_mass > 0 else max(fallback_seal, 1.0)
 
-carbon_root = Path("/home/dollars/portfolio/carbon")
+carbon_root = Path(__file__).resolve().parents[1] / "")
 import os, sys
 default_manifest = Path(os.environ.get("SPE11B_MANIFEST", str(carbon_root / "runs/lhs_1000yr_100/manifest.csv")))
 manifest_path = Path(sys.argv[sys.argv.index("--manifest") + 1]) if "--manifest" in sys.argv else default_manifest
