@@ -46,5 +46,16 @@
         "perm_mult_f7": 0.003663767405784006
       }
     }
+  },
+  "metric_scope": {
+    "primary_label": "CO2 fraction in seal units",
+    "source_column": "sealTot [kg]",
+    "denominator": "cumulative_injected_co2_kg (inj_mult-scaled 1000-yr SPE11B Case B)",
+    "above_seal_spatial_mass_computed": false,
+    "grid_converged": false,
+    "coarse_to_fine_seal_ratio_approx": 5.9,
+    "ensemble_id": "lhs_1000yr_100_v2",
+    "ensemble_n_runs": 100,
+    "absolute_values_reliable": false
   }
 }

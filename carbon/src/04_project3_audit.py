@@ -30,7 +30,7 @@ report = [
     "- **Baseline (Coarse):** `run01_coarse` (4,812 active cells, ~9.92 s).",
     "- **Grid Study:** Coarse, medium, and fine (`407.30 s`, timestep chopping + 9 CNV relaxations) completed; seal/dissolution metrics converge monotonically toward fine while `p1`/`p2` show non-monotonic medium behavior.",
     "- **Published Benchmark Check (Step 4):** Built-in `pyopmspe11 -c spe11b` plots generated (`spe11b_performance.png`, `spe11b_performance_detailed.png`, `spe11b_sparse_data.png`). *Action item:* digitize/overlay published SPE11B Case B reference curves if external quantitative parity is required for a reviewer.",
-    f"- **LHS Ensemble (200 runs):** `{len(ok_rows)}/{len(rows)}` succeeded (`failed={len(fail_rows)}`), mean wall time `{wall.mean():.2f} s` (total `~{wall.sum()/60:.1f} min`).",
+    f"- **LHS Ensemble (`lhs_1000yr_100_v2`, 100 runs, 1,000-yr SPE11B Case B):** `{len(ok_rows)}/{len(rows)}` succeeded (`failed={len(fail_rows)}`), mean wall time `{wall.mean():.2f} s` (total `~{wall.sum()/60:.1f} min`).",
     f"- **Leakage Fraction:** min `{lf['min']*100:.2f}%`, P10 `{lf['p10']*100:.2f}%`, median `{lf['median']*100:.2f}%`, P90 `{lf['p90']*100:.2f}%`, max `{lf['max']*100:.2f}%`.",
     f"- **LightGBM Surrogate (30 unseen runs, grouped by run):** R² = `{lgb['r2']:.4f}`, RMSE = `{lgb['rmse']:.5f}`, MAE = `{lgb['mae']:.5f}`.",
     "",

@@ -21,3 +21,7 @@
 ## Remaining Stretch Items
 - Scale LHS from 200 to 500–1,000 runs (only if wall-clock budget allows).
 - Export regular-grid gas saturation maps across LHS runs and run Colab FNO (`neuraloperator`) vs. U-Net (70/15/15 split by run, 5 seeds, reporting plume area error, mass error, and end-to-end speedup including training cost).
+
+## Audit Caveats (Terminology & Grid Convergence)
+- **Seal-unit metric scope:** `sealTot` measures CO2 held in the sealing units, not proven escape above the main seal. Spatial above-seal mass was not computed for the `lhs_1000yr_100_v2` ensemble; report this metric as **CO2 fraction in seal units**.
+- **Grid-convergence warning:** The grid study is **not converged** (coarse `sealTot` is ~5.9x the fine value). Because `lhs_1000yr_100_v2` (100 runs) uses the coarse grid, absolute mass and fraction values are unreliable; treat ensemble outputs as coarse-grid relative sensitivity/ranking signals unless paired with a medium-grid subset comparison.

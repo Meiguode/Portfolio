@@ -141,6 +141,17 @@ except ImportError:
 
 # Save compact frontend JSON
 frontend_payload = {
+    "metric_scope": {
+        "primary_label": "CO2 fraction in seal units",
+        "source_column": "sealTot [kg]",
+        "denominator": "cumulative_injected_co2_kg (inj_mult-scaled 1000-yr SPE11B Case B)",
+        "above_seal_spatial_mass_computed": False,
+        "grid_converged": False,
+        "coarse_to_fine_seal_ratio_approx": 5.93,
+        "ensemble_id": "lhs_1000yr_100_v2",
+        "ensemble_n_runs": 100,
+        "absolute_values_reliable": False,
+    },
     "grid_study": {
         "coarse_cells": 4812,
         "coarse_wall_s": 9.92,
