@@ -146,6 +146,8 @@ def main() -> None:
             rmse_ols = float(np.sqrt(mean_squared_error(y_te, pred_ols)))
             rmse_ts = float(np.sqrt(mean_squared_error(y_te, pred_ts))) if np.all(np.isfinite(pred_ts)) else np.nan
             rmse_gbm = float(np.sqrt(mean_squared_error(y_te, pred_gbm))) if np.all(np.isfinite(pred_gbm)) else np.nan
+            last_pos = float(y_tr[-1]) if len(y_tr) else np.nan
+            rmse_persistence = float(np.sqrt(np.mean((y_te - last_pos) ** 2))) if np.isfinite(last_pos) and len(y_te) else np.nan
 
             baseline_best = np.nanmin([rmse_ols, rmse_ts])
             keep_gbm = bool(np.isfinite(rmse_gbm) and rmse_gbm < baseline_best)
@@ -159,6 +161,7 @@ def main() -> None:
                     "rmse_ols_m": rmse_ols,
                     "rmse_theil_sen_m": rmse_ts,
                     "rmse_gbm_m": rmse_gbm,
+                    "rmse_persistence_m": rmse_persistence,
                     "keep_gbm": keep_gbm,
                 }
             )
@@ -182,7 +185,9 @@ def main() -> None:
         "hindcast_median_rmse_ols_m": round(float(hc_df["rmse_ols_m"].median()), 2) if len(hc_df) else None,
         "hindcast_median_rmse_theil_sen_m": round(float(hc_df["rmse_theil_sen_m"].median()), 2) if len(hc_df) else None,
         "hindcast_median_rmse_gbm_m": round(float(hc_df["rmse_gbm_m"].dropna().median()), 2) if len(hc_df) and hc_df["rmse_gbm_m"].notna().any() else None,
+        "hindcast_median_rmse_persistence_m": round(float(hc_df["rmse_persistence_m"].dropna().median()), 2) if len(hc_df) and "rmse_persistence_m" in hc_df and hc_df["rmse_persistence_m"].notna().any() else None,
         "gbm_wins_count": int(hc_df["keep_gbm"].sum()) if len(hc_df) else 0,
+        "gbm_extrapolation_caveat": "Tree-based GBM with calendar year as a feature cannot extrapolate trends beyond the training range; predict yearly change (dy/dt) or keep Theil-Sen as primary.",
         "disclaimer": "Screening-level shoreline analysis; not a coastal engineering or design assessment.",
     }
     (args.out_dir / "trends_hindcast_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

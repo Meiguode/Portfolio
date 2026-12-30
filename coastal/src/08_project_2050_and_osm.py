@@ -53,7 +53,18 @@ def main() -> None:
     m["proj_2050_ts_m"] = m["anchor_m"] + m["theil_sen_slope_m_yr"] * dt
     m["proj_2050_ci95_lo_m"] = m["anchor_m"] + m["theil_sen_ci95_lo"] * dt
     m["proj_2050_ci95_hi_m"] = m["anchor_m"] + m["theil_sen_ci95_hi"] * dt
-    m["proj_2050_band_width_m"] = (m["proj_2050_ci95_hi_m"] - m["proj_2050_ci95_lo_m"]).abs()
+    hc_path = args.out_dir.parent / "trends_hindcast" / "ibeno_hindcast_skill.csv"
+    if hc_path.exists():
+        hc = pd.read_csv(hc_path)[["transect_id", "rmse_theil_sen_m"]]
+        m = m.merge(hc, on="transect_id", how="left")
+    rmse_ts = m["rmse_theil_sen_m"].to_numpy(dtype=float) if "rmse_theil_sen_m" in m else np.full(len(m), 21.91)
+    med_rmse = float(np.nanmedian(rmse_ts)) if np.any(np.isfinite(rmse_ts)) else 21.91
+    rmse_ts = np.where(np.isfinite(rmse_ts), rmse_ts, med_rmse)
+    slope_half = 0.5 * (m["proj_2050_ci95_hi_m"] - m["proj_2050_ci95_lo_m"]).abs().to_numpy(dtype=float)
+    quad_half = np.sqrt(np.square(slope_half) + np.square(rmse_ts))
+    m["proj_2050_ci95_lo_m"] = m["proj_2050_ts_m"] - quad_half
+    m["proj_2050_ci95_hi_m"] = m["proj_2050_ts_m"] + quad_half
+    m["proj_2050_band_width_m"] = 2.0 * quad_half
 
     proj_csv = args.out_dir / "ibeno_2050_theilsen_band.csv"
     m.to_csv(proj_csv, index=False)
@@ -87,6 +98,7 @@ def main() -> None:
         "model_kept": "Theil-Sen (GBM dropped: 28.36 m vs 21.91 m median hindcast RMSE)",
         "band_gpkg": str(band_path),
         "median_2050_band_width_m": round(float(m["proj_2050_band_width_m"].median()), 1),
+        "band_uncertainty_formula": "2 * sqrt((0.5 * slope_ci95_width)**2 + rmse_theil_sen_m**2)",
         "osm_exposure": exposure,
         "disclaimer": "Screening-level shoreline projection; not a coastal engineering or design assessment.",
     }
