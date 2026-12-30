@@ -1,4 +1,4 @@
-# Meiguode — Research & Technical Portfolio
+# Dollars Kenthouky — Environmental Research Portfolio
 
 A responsive, multi-page portfolio built with Next.js, TypeScript and plain CSS. The site is intentionally static-first: no database, authentication or server-side content service is required.
 

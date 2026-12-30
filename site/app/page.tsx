@@ -10,7 +10,7 @@ export default function HomePage() {
         <div className="hero-image" />
         <div className="hero-grain" />
         <div className="container hero-content">
-          <div className="hero-kicker"><span className="status-dot" /> INTERDISCIPLINARY RESEARCHER & TECHNICAL PRACTITIONER</div>
+          <div className="hero-kicker"><span className="status-dot" /> DOLLARS KENTHOUKY · ENVIRONMENTAL SCIENCE & RESEARCH</div>
           <h1>Making sense of<br />complex <em>environments.</em></h1>
           <div className="hero-bottom">
             <p className="hero-intro">I work across environmental science, geospatial intelligence and computational methods — turning complex data into clearer ways of understanding the world.</p>
@@ -56,7 +56,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="contact-strip"><div className="container contact-strip-inner"><div><span className="eyebrow light">HAVE A QUESTION OR AN IDEA?</span><h2>Let's make something<br /><em>meaningful.</em></h2></div><Link className="round-link large" href="/contact" aria-label="Contact Meiguode"><ArrowUpRight /></Link></div></section>
+      <section className="contact-strip"><div className="container contact-strip-inner"><div><span className="eyebrow light">HAVE A QUESTION OR AN IDEA?</span><h2>Let's make something<br /><em>meaningful.</em></h2></div><Link className="round-link large" href="/contact" aria-label="Contact Dollars Kenthouky"><ArrowUpRight /></Link></div></section>
     </>
   );
 }
