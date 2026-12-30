@@ -32,3 +32,4 @@ carbon/runs/
 **/flow/*.INFOSTEP
 carbon/site/node_modules/
 carbon/site/.next/
+*.bak_*
