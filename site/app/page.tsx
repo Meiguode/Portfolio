@@ -1,63 +1,127 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, MoveUpRight, ScanLine, Layers3, FlaskConical } from "lucide-react";
-import { ProjectCard } from "@/components/project-card";
+import { SeaWindow } from "@/components/sea-window";
 import { projects } from "@/data/projects";
+import "./home.css";
+
+const rmse = [
+  { name: "Theil Sen", value: 21.91 },
+  { name: "Least squares", value: 24.11 },
+  { name: "Gradient boosting", value: 28.36 },
+];
+const toolkit = [
+  ["Remote sensing and GIS", "Google Earth Engine, QGIS, ArcMap, ENVI"],
+  ["Code and modelling", "Python, R, MATLAB, machine learning"],
+  ["Lab and field", "Soil carbon, wet chemistry, water quality testing"],
+  ["People and delivery", "Team coordination, planning, technical reports"],
+];
+const papers = [
+  ["Contrasting temporal dynamics in global karst and non karst soil respiration", "Catena, first author", "10.1016/j.catena.2026.109978"],
+  ["Future decline in the sensitivity of carbon use efficiency to soil formation rates in global karst ecosystems", "Catena, coauthor", "10.1016/j.catena.2026.110358"],
+  ["Ecological restoration enhances potential soil formation in karst regions", "Catena, coauthor", "10.1016/j.catena.2026.110618"],
+  ["How much biochar should be used in global ecological restoration?", "Biochar, coauthor", "10.1007/s42773-026-00603-1"],
+];
+const courses = [
+  "Remote Sensing Image Processing", "Applications of Remote Sensing on Climate Change", "Thermal Infrared Remote Sensing",
+  "Data Science", "Scientific Writing", "Environmental Chemistry", "Chemical Process Safety",
+  "Materials Production and Environmental Science", "Global Environment Outlook", "Physical Geography",
+  "Land Science and Severe Weather", "Characters and Chinese Stories", "China Panorama", "Elementary Chinese",
+];
+const cv = "https://docs.google.com/document/d/1i5AmbJS9mmEV50JU2gTRdhN72c3B3tEE_b3dbFtUDIE/edit?usp=sharing";
 
 export default function HomePage() {
   return (
-    <>
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-orb orb-a" /><div className="hero-orb orb-b" />
-        <div className="hero-wave" /><div className="hero-wave wave-back" />
-        <div className="container hero-content">
-          <div className="hero-kicker"><span className="status-dot" /> DOLLARS KENTHOUKY · ENVIRONMENTAL SCIENCE & RESEARCH</div>
-          <h1>Making sense of<br />complex <em>environments.</em></h1>
-          <div className="hero-bottom">
-            <p className="hero-intro">I work across environmental science, geospatial intelligence and computational methods — turning complex data into clearer ways of understanding the world.</p>
-            <div className="hero-actions"><Link className="button button-light" href="/projects">Explore my work <MoveUpRight size={16} /></Link><Link className="text-link light-link" href="/about">A little about me <ArrowUpRight size={15} /></Link></div>
+    <div className="home">
+      <section className="top wrap">
+        <div className="top-copy">
+          <h1>I read coasts, seas and land.</h1>
+          <p>Environmental scientist in Port Harcourt, working with satellites and models.</p>
+          <div className="actions">
+            <a className="btn" href="#work">See my work</a>
+            <a className="btn ghost" href={cv} target="_blank" rel="noreferrer">Read my CV</a>
           </div>
-          <div className="hero-scroll"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></div>
         </div>
-        
+        <SeaWindow />
       </section>
 
-      <section className="intro-section section-pad">
-        <div className="container intro-grid">
-          <div><span className="eyebrow">A CONNECTED WAY OF THINKING</span><h2>Different disciplines.<br /><em>One curious mind.</em></h2></div>
-          <div className="intro-copy"><p className="lead">Environmental questions rarely fit neatly inside one discipline. My work brings together scientific inquiry, spatial thinking and computational tools to investigate how natural and human systems behave.</p><p>From tracing a changing coastline to modelling carbon processes or building a geospatial assessment, I enjoy moving between the question, the data and the method — and making the results understandable.</p><Link className="text-link" href="/about">Discover my approach <ArrowUpRight size={16} /></Link></div>
+      <section className="study wrap" id="work">
+        <div>
+          <h2>Can the rig move this month?</h2>
+          <p>July closes most windows. I tested forecasts 72 hours ahead, and they beat the monthly average by only about 2%.</p>
+          <Link href="/projects/offshore-metocean">Read the offshore study</Link>
+        </div>
+        <figure><img src="/figures/conformal_coverage_heatmap.png" alt="Heatmap of forecast coverage by month" loading="lazy" /></figure>
+      </section>
+
+      <section className="study flip wrap">
+        <div>
+          <h2>How uncertain is carbon storage?</h2>
+          <p>A machine learning stand in for the reservoir simulator, tested on 30 unseen runs, with R² of 0.831. The chart says leakage, but it is the share reaching seal layers in a coarse benchmark model.</p>
+          <Link href="/projects/spe11b-carbon">Read the storage study</Link>
+        </div>
+        <figure><img src="/figures/lgbm_pred_vs_sim.png" alt="Predicted against simulated values for 30 unseen runs" loading="lazy" /></figure>
+      </section>
+
+      <section className="study wrap">
+        <div>
+          <h2>How is the Ibeno shoreline changing?</h2>
+          <p>262 transects from Landsat and Sentinel 2. I tested each trend method against years it had not seen.</p>
+          <Link href="/projects/ibeno-shoreline">Read the shoreline study</Link>
+        </div>
+        <figure className="bars">
+          <figcaption>Typical error on unseen years. Shorter is better.</figcaption>
+          {rmse.map((r) => (
+            <div key={r.name}>
+              <span>{r.name}</span><b>{r.value} m</b>
+              <i style={{ width: `${(r.value / 28.36) * 100}%` }} />
+            </div>
+          ))}
+        </figure>
+      </section>
+
+      <section className="more wrap">
+        <h2>More work</h2>
+        <ul>
+          {projects.slice(3).map((p) => (
+            <li key={p.slug}><Link href={`/projects/${p.slug}`}><strong>{p.title}</strong><span>{p.status}</span></Link></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="tools">
+        <div className="wrap">
+          <h2>What I bring to a team</h2>
+          <dl>{toolkit.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <p>I speak English fluently, conversational Mandarin and basic French.</p>
         </div>
       </section>
 
-      <section className="discipline-band">
-        <div className="container discipline-grid">
-          <div className="discipline-item"><ScanLine /><span>01</span><h3>Environmental<br />systems</h3><p>Land, water, climate and ecosystem processes.</p></div>
-          <div className="discipline-item"><Layers3 /><span>02</span><h3>Spatial &<br />remote sensing</h3><p>Seeing patterns and change across landscapes.</p></div>
-          <div className="discipline-item"><FlaskConical /><span>03</span><h3>Research &<br />modelling</h3><p>Asking rigorous questions and testing ideas.</p></div>
-          <div className="discipline-item"><MoveUpRight /><span>04</span><h3>Data &<br />computation</h3><p>Building reproducible analytical workflows.</p></div>
+      <section className="papers wrap">
+        <h2>Published research</h2>
+        <ol>
+          {papers.map(([title, where, doi]) => (
+            <li key={doi}><a href={`https://doi.org/${doi}`} target="_blank" rel="noreferrer">{title}</a><span>{where}, 2026</span></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="school wrap">
+        <div>
+          <h2>Where I studied</h2>
+          <p><strong>MScEng in Environmental Science</strong><br />University of the Chinese Academy of Sciences</p>
+          <p><strong>Chemistry</strong><br />University of Calabar</p>
+        </div>
+        <details>
+          <summary>Show my master&apos;s courses</summary>
+          <ul>{courses.map((c) => <li key={c}>{c}</li>)}</ul>
+        </details>
+      </section>
+
+      <section className="hello">
+        <div className="wrap">
+          <h2>Have a coast, a site or a sea question?</h2>
+          <a className="btn sun" href="mailto:dollarskenita@gmail.com">Email me</a>
         </div>
       </section>
-
-      <section className="section-pad projects-section">
-        <div className="container">
-          <div className="section-heading"><div><span className="eyebrow">SELECTED WORK / 2024—2026</span><h2>Research in <em>practice.</em></h2></div><Link className="text-link" href="/projects">View all projects <ArrowUpRight size={16} /></Link></div>
-          <div className="project-grid">{projects.slice(0, 3).map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
-        </div>
-      </section>
-
-      <section className="statement-section">
-        <div className="statement-image" />
-        <div className="container statement-content"><span className="eyebrow light">THE THREAD THROUGH THE WORK</span><p>Good analysis is not just about having more data. It is about asking <em>better questions</em>, choosing methods carefully and being honest about what the evidence can — and cannot — tell us.</p><Link className="button button-outline-light" href="/research">Explore my research <ArrowUpRight size={16} /></Link></div>
-      </section>
-
-      <section className="section-pad capability-preview">
-        <div className="container capability-grid">
-          <div><span className="eyebrow">TOOLS ARE A MEANS, NOT THE POINT</span><h2>From field-scale questions<br />to <em>computational workflows.</em></h2><p className="body-large">I combine domain knowledge with practical technical skills to move from raw observations to defensible insights.</p><Link className="text-link" href="/capabilities">Explore capabilities <ArrowUpRight size={16} /></Link></div>
-          <div className="capability-list"><div><span>01</span><strong>Geospatial analysis & GIS</strong><small>QGIS · Google Earth Engine · Raster & vector workflows</small></div><div><span>02</span><strong>Scientific programming</strong><small>Python · R · Data pipelines · Reproducible analysis</small></div><div><span>03</span><strong>Statistical & machine learning</strong><small>Regression · Random forests · Surrogate modelling</small></div><div><span>04</span><strong>Research communication</strong><small>Scientific writing · Visualisation · Technical reporting</small></div></div>
-        </div>
-      </section>
-
-      <section className="contact-strip"><div className="container contact-strip-inner"><div><span className="eyebrow light">HAVE A QUESTION OR AN IDEA?</span><h2>Let's make something<br /><em>meaningful.</em></h2></div><Link className="round-link large" href="/contact" aria-label="Contact Dollars Kenthouky"><ArrowUpRight /></Link></div></section>
-    </>
+    </div>
   );
 }

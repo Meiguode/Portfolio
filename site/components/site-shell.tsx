@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 
 const links = [
@@ -25,8 +25,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="site-header">
         <div className="nav-wrap">
           <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label="Dollars Kenthouky home">
-            <span className="wordmark-mark">D<span>.</span></span>
-            <span>DOLLARS KENTHOUKY<small>ENVIRONMENT · RESEARCH · DATA</small></span>
+            Dollars Kenthouky
           </Link>
           <button className="mobile-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={21} /> : <Menu size={21} />}
@@ -37,20 +36,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 {link.label}
               </Link>
             ))}
-            <a className="nav-cta" href="https://github.com/Meiguode/Portfolio" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
+            <a className="nav-cta" href="mailto:dollarskenita@gmail.com">Email me</a>
           </nav>
         </div>
       </header>
       <main id="main">{children}</main>
       <Reveal />
       <footer className="site-footer">
-        <div className="footer-top">
-          <div><span className="eyebrow light">DOLLARS KENTHOUKY / ENVIRONMENTAL RESEARCH</span><h2>Good questions deserve<br /><em>thoughtful methods.</em></h2></div>
-          <a className="round-link" href="mailto:dollarskenita@gmail.com" aria-label="Email Dollars Kenthouky"><ArrowUpRight /></a>
-        </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Dollars Kenthouky.</span>
-          <div><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/dollars-ita/" target="_blank" rel="noreferrer">LinkedIn</a><Link href="/contact">Contact</Link></div>
+          <span>© {new Date().getFullYear()} Dollars Kenthouky</span>
+          <div><a href="mailto:dollarskenita@gmail.com">Email</a><a href="https://www.linkedin.com/in/dollars-ita/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a></div>
         </div>
       </footer>
     </>

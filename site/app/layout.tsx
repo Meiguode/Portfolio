@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/figtree";
 import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: {
-    default: "Dollars Kenthouky — Environmental Science & Research",
-    template: "%s — Dollars Kenthouky",
+    default: "Dollars Kenthouky, environmental scientist",
+    template: "%s | Dollars Kenthouky",
   },
   description:
     "Dollars Kenthouky is an environmental researcher working across soil carbon, biogeochemistry, geospatial analysis and computational methods.",
   openGraph: {
-    title: "Dollars Kenthouky — Environmental Science & Research",
+    title: "Dollars Kenthouky, environmental scientist",
     description: "Environmental research, spatial analysis and computational practice.",
     type: "website",
   },

@@ -1,0 +1,91 @@
+/* Custom sea direction, built with the Hallmark floor rules. Focus rings live in globals.css. */
+.home .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.home h1{font:700 clamp(44px,5.6vw,76px)/1.02 var(--serif);letter-spacing:-.035em;margin:0 0 22px}
+.home h2{font:700 clamp(28px,3.4vw,44px)/1.1 var(--serif);margin:0 0 18px;text-wrap:balance}
+.home p{font-size:18px;line-height:1.6;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:36px 0 64px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:15px 24px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;transition:transform .2s}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.sun{background:var(--lime);color:var(--ink)}
+.btn:active{transform:scale(.96)}
+
+.sea{margin:0;min-width:0;border-radius:32px;overflow:hidden;background:var(--white);box-shadow:0 0 0 1px var(--line),0 40px 70px -40px var(--shadow)}
+.sea-view{position:relative;height:332px;overflow:hidden;background:var(--sky)}
+.sea-view svg{position:absolute;left:0;bottom:0;width:100%;height:232px;overflow:visible}
+.sea-storm{position:absolute;inset:0;background:var(--storm);opacity:var(--rough);transition:opacity .9s}
+.sea-sun{position:absolute;right:34px;top:30px;width:74px;height:74px;border-radius:50%;background:var(--lime);transform:translateY(calc(var(--rough)*60px));opacity:calc(1 - var(--rough));transition:transform .9s,opacity .9s}
+.sea .sea-read{position:relative;z-index:2;display:flex;align-items:center;gap:12px;margin:20px;max-width:400px;padding:12px 16px;border-radius:20px;background:var(--white);color:var(--ink)}
+.sea-read strong{font:800 48px/1 var(--serif);font-variant-numeric:tabular-nums}
+.sea-read span{font-size:14px;line-height:1.4}
+/* wave height follows the data: calmer month, flatter sea */
+.swell{transform-origin:0 100%;transform:scaleY(calc(.82 + var(--rough)*.5));transition:transform .9s}
+.swell path{animation:slide 11s linear infinite}
+.s1 path{fill:var(--sea1)}.s2 path{fill:var(--sea2);animation-duration:8s;animation-direction:reverse}.s3 path{fill:var(--sea3);animation-duration:6s}
+.rig{transform:translateY(calc(var(--rough)*-14px));transition:transform .9s;animation:bob 3.4s ease-in-out infinite alternate}
+.leg{stroke:var(--ink);stroke-width:5;fill:none}.hull{fill:var(--coral)}.house{fill:var(--white)}
+@keyframes slide{to{translate:-400px 0}}
+@keyframes bob{from{translate:0 -3px}to{translate:0 6px}}
+
+.sea-controls{padding:16px 20px 8px}
+.sea button{font:600 13px var(--sans);color:var(--ink);cursor:pointer;border:0;background:none}
+.sea-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.sea-months button{padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:8px}
+.sea-months i{display:block;width:100%;height:46px;border-radius:6px;background:var(--sea1);transform-origin:bottom;transition:transform .5s}
+.sea-months button[aria-pressed=true] i{background:var(--coral)}
+.sea-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.sea-limit{display:flex;align-items:center;gap:4px;font-size:13px}
+.sea-limit span{margin-right:6px}
+.sea-limit button{padding:9px 12px;border-radius:999px}
+.sea-limit button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.sea .sea-play{padding:9px 0;text-decoration:underline}
+.sea figcaption{padding:0 20px 16px;font-size:12px;line-height:1.5;color:var(--muted)}
+
+.study{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:64px;align-items:center;padding:72px 0;border-top:1px solid var(--line)}
+.study.flip>div{order:2}
+.study a,.papers a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.study figure{margin:0;padding:18px;border-radius:24px;background:var(--white);box-shadow:0 0 0 1px var(--line),0 26px 50px -36px var(--shadow)}
+.study img{width:100%;height:auto;max-height:440px;object-fit:contain}
+.bars figcaption{font-size:14px;color:var(--muted);margin-bottom:18px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:20px}
+.bars i{grid-column:1/-1;height:26px;border-radius:999px;background:var(--sea1);transform-origin:left}
+.bars div:first-of-type i{background:var(--coral)}
+
+.more{padding:64px 0}
+.more ul,.papers ol,.school ul{list-style:none;padding:0;margin:0}
+.more a{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--line);font-size:20px}
+.more a span,.papers span{color:var(--muted);font-size:15px}
+.more a strong{font:600 22px var(--serif)}
+
+.tools{background:var(--forest-deep);color:var(--white);padding:80px 0}
+.tools dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin:30px 0}
+.tools dl div{padding:22px 0;border-top:1px solid var(--rule-dark)}
+.tools dt{font:600 22px var(--serif);color:var(--lime);margin-bottom:8px}
+.tools dd{margin:0;line-height:1.6}
+.tools p{color:var(--sky)}
+
+.papers{padding:80px 0}
+.papers li{display:grid;gap:6px;padding:20px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.45}
+.school{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding:0 0 80px}
+.school details{align-self:start;background:var(--cream);border-radius:24px;padding:24px 28px}
+.school summary{cursor:pointer;font-weight:700;font-size:18px}
+.school li{padding:9px 0;border-top:1px solid var(--line)}
+.school ul{margin-top:18px}
+.hello{background:var(--coral);color:var(--ink);padding:72px 0}
+.hello .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.hello h2{margin:0;max-width:640px}
+
+@media(hover:hover){.btn:hover{transform:translateY(-3px)}}
+@supports (animation-timeline:view()){
+  .study figure,.papers li{animation:rise both linear;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .bars i{animation:grow both linear;animation-timeline:view();animation-range:entry 20% cover 40%}
+}
+@keyframes rise{from{opacity:0;translate:0 36px}}
+@keyframes grow{from{transform:scaleX(.05)}}
+@media(max-width:860px){
+  .top,.study,.school,.tools dl{grid-template-columns:minmax(0,1fr);gap:32px}
+  .top{padding-top:32px}.tools dl{gap:0}
+  .study{padding:52px 0}.study.flip>div{order:0}
+  .more a{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.swell path,.rig,.study figure,.papers li,.bars i{animation:none!important}.sea *{transition:none!important}}
