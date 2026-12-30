@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-root = Path(__file__).resolve().parents[1] / "")
+root = Path(__file__).resolve().parents[1]
 import os, sys
 default_manifest = Path(os.environ.get("SPE11B_MANIFEST", str(root / "runs/lhs_1000yr_100/manifest.csv")))
 manifest = Path(sys.argv[sys.argv.index("--manifest") + 1]) if "--manifest" in sys.argv else default_manifest

@@ -50,11 +50,11 @@ export const projects: Project[] = [
     number: "05",
     category: "GLOBAL BIOGEOCHEMISTRY",
     title: "Soil respiration across karst systems",
-    summary: "Doctoral research investigating global soil respiration patterns in karst and non-karst environments, with attention to model performance, uncertainty and environmental heterogeneity.",
+    summary: "Master's research investigating global soil respiration patterns in karst and non-karst environments, with attention to model performance, uncertainty and environmental heterogeneity.",
     tags: ["Environmental science", "Modelling", "Carbon cycle"],
     image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85",
     imageAlt: "Sunlight filtering through a forest ecosystem",
-    status: "Doctoral research",
+    status: "Master's research",
   },
   {
     slug: "forest-ml",
