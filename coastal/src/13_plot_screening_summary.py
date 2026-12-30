@@ -25,7 +25,6 @@ def main():
     hc = pd.read_csv(d / "ibeno_hindcast_skill.csv")
     cerc = pd.read_csv(d / "cerc_transport_annual.csv")
     bruun = pd.read_csv(d / "bruun_slr_2050_screen.csv")
-    oneline = json.loads((d / "oneline_hindcast_summary.json").read_text())
     proj = json.loads((d / "projection_2050_summary.json").read_text())
     val = json.loads((d / "external_validation_metrics.json").read_text())
 
@@ -53,14 +52,13 @@ def main():
 
     # (b) Hindcast skill (<=2012 -> 2013-2025)
     ax = axes[0, 1]
-    models = ["Theil-Sen\n(kept)", "1-line CERC\n(stretch)", "OLS", "GBM\n(dropped)"]
+    models = ["Theil-Sen\n(kept)", "OLS", "GBM\n(dropped)"]
     rmses = [
         float(hc["rmse_theil_sen_m"].median()),
-        float(oneline["corridor_mean_hindcast_rmse_m"]),
         float(hc["rmse_ols_m"].median()),
         float(hc["rmse_gbm_m"].median()),
     ]
-    colors = ["#1f5a7a", "#4a7c59", "#8c96a5", "#c28b86"]
+    colors = ["#1f5a7a", "#8c96a5", "#c28b86"]
     bars = ax.bar(models, rmses, color=colors, width=0.58)
     for b, v in zip(bars, rmses):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.6, f"{v:.2f} m", ha="center", va="bottom", fontsize=8)
@@ -74,7 +72,8 @@ def main():
     q_m = cerc["q_m3_yr"].to_numpy() / 1e5
     ax.fill_between(yr, q_m / 3.0, q_m * 3.0, color="#90cdf4", alpha=0.35, label="Factor-of-3x screen")
     ax.plot(yr, q_m, color="#1f5a7a", lw=1.4, label="CERC Q (K=0.39)")
-    ax.set_title("(c) CERC Transport (median 3.41×10⁵ m³/yr)")
+    med_q = float(np.median(q_m))
+    ax.set_title(f"(c) CERC Transport (median {med_q:.2f}×10⁵ m³/yr)")
     ax.set_xlabel("Year")
     ax.set_ylabel("Q (×10⁵ m³/yr)")
     ax.legend(loc="upper left", frameon=False, fontsize=8)
