@@ -7,8 +7,10 @@ from coastsat import SDS_download, SDS_tools
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Retrieve CoastSat imagery for Ibeno AOI.")
-    parser.add_argument("--start", default="2024-01-01")
-    parser.add_argument("--end", default="2025-01-01")
+    parser.add_argument("--start", default=None)
+    parser.add_argument("--end", default=None)
+    parser.add_argument("--start-year", type=int, default=1990)
+    parser.add_argument("--end-year", type=int, default=2025)
     parser.add_argument("--sitename", default="IBENO_SMOKE")
     parser.add_argument("--sats", nargs="+", default=["L8", "L9", "S2"])
     parser.add_argument(
@@ -32,7 +34,10 @@ def main() -> None:
 
     inputs = {
         "polygon": polygon,
-        "dates": [args.start, args.end],
+        "dates": [
+            args.start if args.start is not None else f"{args.start_year}-01-01",
+            args.end if args.end is not None else f"{args.end_year}-12-31",
+        ],
         "sat_list": args.sats,
         "sitename": args.sitename,
         "filepath": str(args.out_dir),
