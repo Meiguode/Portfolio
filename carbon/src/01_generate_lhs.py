@@ -1,3 +1,4 @@
+import re
 import argparse
 import csv
 import subprocess
@@ -32,6 +33,23 @@ def _replace_array_key(text: str, key: str, replacement: str) -> str:
         i += 1
     raise ValueError(f"Unclosed array for {key!r} in base TOML")
 
+
+DEFAULT_INJ_ROWS = [
+    [25, 5, 1, 0.035, 10, 1, 0.0, 10],
+    [25, 5, 1, 0.035, 10, 1, 0.035, 10],
+    [950, 50, 1, 0.0, 10, 1, 0.0, 10],
+]
+
+
+def apply_spe11b_inj_schedule(toml_text: str, inj_rows=DEFAULT_INJ_ROWS) -> str:
+    formatted_rows = ",\n".join(
+        "  [" + ", ".join(str(x) for x in row) + "]" for row in inj_rows
+    )
+    replacement = f"inj = [\n{formatted_rows}\n]"
+    pattern = re.compile(r"(?ms)^inj\s*=\s*\[.*?^\]")
+    if pattern.search(toml_text):
+        return pattern.sub(replacement, toml_text, count=1)
+    return toml_text.rstrip() + "\n\n" + replacement + "\n"
 
 def build_toml(base_text: str, rock_rows: list[list[float]], inj_rows: list[list[float]]) -> str:
     rock_str = "rock = [\n" + ",\n".join(

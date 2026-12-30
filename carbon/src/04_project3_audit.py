@@ -4,7 +4,9 @@ from pathlib import Path
 import numpy as np
 
 root = Path("/home/dollars/portfolio/carbon")
-manifest = root / "runs/lhs_200/manifest.csv"
+import os, sys
+default_manifest = Path(os.environ.get("SPE11B_MANIFEST", str(root / "runs/lhs_1000yr_100/manifest.csv")))
+manifest = Path(sys.argv[sys.argv.index("--manifest") + 1]) if "--manifest" in sys.argv else default_manifest
 summary_p = root / "analysis/lhs_summary.json"
 grid_cmp = root / "runs/grid_study/compare"
 

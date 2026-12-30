@@ -24,7 +24,9 @@ def _injected_co2_kg(row: dict, fallback_seal: float) -> float:
     )
     return total_mass if total_mass > 0 else max(fallback_seal, 1.0)
 
-manifest_path = Path("/home/dollars/portfolio/carbon/runs/lhs_200/manifest.csv")
+import os, sys
+default_manifest = Path(os.environ.get("SPE11B_MANIFEST", "/home/dollars/portfolio/carbon/runs/lhs_1000yr_100/manifest.csv"))
+manifest_path = Path(sys.argv[sys.argv.index("--manifest") + 1]) if "--manifest" in sys.argv else default_manifest
 out_dir = Path("/home/dollars/portfolio/carbon/analysis")
 out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -39,20 +41,27 @@ X, y, sids, seal_kg, inj_kg = [], [], [], [], []
 for r in rows:
     if r["status"] != "ok":
         continue
-    ts_csv = Path(r["out_path"]) / "data/spe11b_time_series.csv"
+    ts_csv = Path((r.get("out_path") or r.get("out_dir") or "")) / "data/spe11b_time_series.csv"
     with ts_csv.open(newline="") as f:
         ts_rows = list(csv.DictReader(f))
     last = ts_rows[-1]
     # Sum available CO2 mass columns if present, else fall back to inj_mult * baseline mass
     cols = {k.strip(): float(v) for k, v in last.items() if v not in ("", None)}
-    seal = cols.get("sealTot [kg]", float(r["seal_tot_kg"]))
+    cols = {k.strip(): v for k, v in cols.items()}
+    seal_key = next((k for k in cols if "seal" in k.lower() and "tot" in k.lower()), None)
+    if seal_key is not None:
+        seal = cols[seal_key]
+    elif r.get("seal_tot_kg"):
+        seal = float(r["seal_tot_kg"])
+    else:
+        raise KeyError(f"No seal total column found in {ts_csv}: {list(cols.keys())}")
     total_mass = _injected_co2_kg(r, seal)
 
     X.append([float(r[c]) for c in feature_cols])
     seal_kg.append(seal)
     inj_kg.append(total_mass)
     y.append(seal / total_mass)
-    sids.append(r["sample_id"])
+    sids.append((r.get("sample_id") or r.get("run_id") or ""))
 
 X = np.array(X, dtype=float)
 y = np.array(y, dtype=float)
