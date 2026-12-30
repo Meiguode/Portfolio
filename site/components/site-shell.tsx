@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 
 const links = [
   { href: "/", label: "Home" },
@@ -41,6 +42,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main id="main">{children}</main>
+      <Reveal />
       <footer className="site-footer">
         <div className="footer-top">
           <div><span className="eyebrow light">DOLLARS KENTHOUKY / ENVIRONMENTAL RESEARCH</span><h2>Good questions deserve<br /><em>thoughtful methods.</em></h2></div>

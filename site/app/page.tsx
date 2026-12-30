@@ -8,7 +8,8 @@ export default function HomePage() {
     <>
       <section className="hero">
         <div className="hero-image" />
-        <div className="hero-grain" />
+        <div className="hero-orb orb-a" /><div className="hero-orb orb-b" />
+        <div className="hero-wave" /><div className="hero-wave wave-back" />
         <div className="container hero-content">
           <div className="hero-kicker"><span className="status-dot" /> DOLLARS KENTHOUKY · ENVIRONMENTAL SCIENCE & RESEARCH</div>
           <h1>Making sense of<br />complex <em>environments.</em></h1>
@@ -18,7 +19,7 @@ export default function HomePage() {
           </div>
           <div className="hero-scroll"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></div>
         </div>
-        <div className="hero-index">01 / 06</div>
+        
       </section>
 
       <section className="intro-section section-pad">
