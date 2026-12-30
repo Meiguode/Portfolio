@@ -3,7 +3,6 @@ import "./globals.css";
 import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meiguode.vercel.app"),
   title: {
     default: "Meiguode — Environmental Research & Computational Practice",
     template: "%s — Meiguode",

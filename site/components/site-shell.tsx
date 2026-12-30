@@ -44,11 +44,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="site-footer">
         <div className="footer-top">
           <div><span className="eyebrow light">CURIOUS BY NATURE. RIGOROUS BY DESIGN.</span><h2>Good questions deserve<br /><em>thoughtful methods.</em></h2></div>
-          <a className="round-link" href="mailto:hello@meiguode.com" aria-label="Send an email"><ArrowUpRight /></a>
+          <a className="round-link" href="https://github.com/Meiguode" target="_blank" rel="noreferrer" aria-label="Visit GitHub profile"><ArrowUpRight /></a>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Meiguode. Built with curiosity.</span>
-          <div><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a><Link href="/contact">Get in touch</Link></div>
+          <div><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a><Link href="/contact">Get in touch</Link></div>
         </div>
       </footer>
     </>
