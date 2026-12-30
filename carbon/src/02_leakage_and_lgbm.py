@@ -1,3 +1,7 @@
+# Mass-balance convention: leakage_fraction uses cumulative injected CO2 mass
+# (inj_mult-scaled across the 1,000-year SPE11B Case B schedule) as the denominator,
+# not a fixed baseline constant, so sealTot [kg] variation reflects real ensemble scaling.
+
 import csv
 import json
 import tomllib
