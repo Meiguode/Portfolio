@@ -1,0 +1,2 @@
+water_depth_m,equiv_cylinder_diam_m,governing_Tp_s,Tp_min_s,Tp_max_s,reference_mwp_s,wavelength_m,H_max_m,Cd,Cm,peak_base_shear_MN,peak_overturning_moment_MNm,hs_100yr_pot98_m
+40.0,4.0,10.0,10.0,16.0,12.7557205,146.37347044885476,5.484244896078325,1.0,1.8,0.5866870052554067,14.114211141654822,2.9485187613324326

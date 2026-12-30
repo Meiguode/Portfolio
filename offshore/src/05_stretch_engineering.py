@@ -21,7 +21,8 @@ def solve_dispersion_k(T: float, d: float, g: float = 9.81, tol: float = 1e-10) 
 
 def morison_cycle_loads(
     H_max: float,
-    T: float,
+    T: float | None = None,
+    T_grid: tuple[float, ...] = tuple(float(t) for t in range(10, 17)),
     d: float = 40.0,
     D: float = 4.0,
     Cd: float = 1.0,
@@ -31,57 +32,56 @@ def morison_cycle_loads(
     nz: int = 200,
     nt: int = 360,
 ) -> dict[str, float]:
-    """Linear Airy wave + Morison base shear & overturning moment over 1 cycle."""
-    k = solve_dispersion_k(T, d, g=g)
-    omega = 2.0 * np.pi / T
+    """Wheeler-stretched Airy wave + Morison loads swept over Tp in 10..16 s."""
     a = 0.5 * H_max
-
-    z = np.linspace(-d, 0.0, nz)  # z = -d at seabed, z = 0 at MSL
-    dz = z[1] - z[0]
-    moment_arm = z + d  # height above seabed
-
-    cosh_kd = np.cosh(k * d)
-    sinh_kd = np.sinh(k * d)
-    cosh_kz = np.cosh(k * z)
-    sinh_kz = np.sinh(k * z)
-
-    phases = np.linspace(0.0, 2.0 * np.pi, nt, endpoint=False)
-    dtheta = 2.0 * np.pi / nt
-
     area = np.pi * (D ** 2) / 4.0
-    shear_t = np.zeros(nt)
-    moment_t = np.zeros(nt)
+    phases = np.linspace(0.0, 2.0 * np.pi, nt, endpoint=False)
 
-    for i, theta in enumerate(phases):
-        # Integrate up to instantaneous surface eta(theta) = a * cos(theta)
-        eta = a * np.cos(theta)
-        active = z <= min(eta, 0.0)
-        if not np.any(active):
-            continue
-        z_act = z[active]
-        arm_act = moment_arm[active]
-        u = omega * a * (np.cosh(k * (z_act + d)) / sinh_kd) * np.cos(theta)
-        udot = (omega ** 2) * a * (np.cosh(k * (z_act + d)) / sinh_kd) * np.sin(theta)
+    best = None
+    for Tp in T_grid:
+        k = solve_dispersion_k(Tp, d, g=g)
+        omega = 2.0 * np.pi / Tp
+        sinh_kd = np.sinh(k * d)
 
-        f_drag = 0.5 * rho * Cd * D * u * np.abs(u)
-        f_iner = rho * Cm * area * udot
-        f_tot = f_drag + f_iner
+        shear_t = np.zeros(nt)
+        moment_t = np.zeros(nt)
+        for i, theta in enumerate(phases):
+            eta = a * np.cos(theta)
+            denom = d + eta
+            if denom <= 1e-6:
+                continue
+            z = np.linspace(-d, eta, nz)
+            zs = d * (z - eta) / denom
+            profile = np.cosh(k * (zs + d)) / sinh_kd
+            u = omega * a * profile * np.cos(theta)
+            udot = (omega ** 2) * a * profile * np.sin(theta)
+            arm = z + d
 
-        shear_t[i] = np.trapezoid(f_tot, z_act) if len(z_act) > 1 else 0.0
-        moment_t[i] = np.trapezoid(f_tot * arm_act, z_act) if len(z_act) > 1 else 0.0
+            f_drag = 0.5 * rho * Cd * D * u * np.abs(u)
+            f_iner = rho * Cm * area * udot
+            f_tot = f_drag + f_iner
 
-    _ = (cosh_kd, cosh_kz, sinh_kz, dz, dtheta)
-    return {
-        "water_depth_m": d,
-        "equiv_cylinder_diam_m": D,
-        "wave_period_s": T,
-        "wavelength_m": float(2.0 * np.pi / k),
-        "H_max_m": float(H_max),
-        "Cd": Cd,
-        "Cm": Cm,
-        "peak_base_shear_MN": float(np.max(np.abs(shear_t)) / 1e6),
-        "peak_overturning_moment_MNm": float(np.max(np.abs(moment_t)) / 1e6),
-    }
+            shear_t[i] = np.trapezoid(f_tot, z)
+            moment_t[i] = np.trapezoid(f_tot * arm, z)
+
+        peak_shear_mn = float(np.max(np.abs(shear_t)) / 1e6)
+        peak_moment_mnm = float(np.max(np.abs(moment_t)) / 1e6)
+        if best is None or peak_shear_mn > best["peak_base_shear_MN"]:
+            best = {
+                "water_depth_m": d,
+                "equiv_cylinder_diam_m": D,
+                "governing_Tp_s": float(Tp),
+                "Tp_min_s": float(min(T_grid)),
+                "Tp_max_s": float(max(T_grid)),
+                "reference_mwp_s": float(T) if T is not None else np.nan,
+                "wavelength_m": float(2.0 * np.pi / k),
+                "H_max_m": float(H_max),
+                "Cd": Cd,
+                "Cm": Cm,
+                "peak_base_shear_MN": peak_shear_mn,
+                "peak_overturning_moment_MNm": peak_moment_mnm,
+            }
+    return best
 
 
 def clay_penetration_depths(
@@ -234,10 +234,11 @@ def main() -> None:
     h_max = 1.86 * hs_100
     mwp_ref = float(np.percentile(df["mwp"].to_numpy(), 99))
     loads = morison_cycle_loads(
-        H_max=h_max, T=mwp_ref, d=40.0, D=4.0, Cd=1.0, Cm=1.8
+        H_max=h_max, T=mwp_ref, T_grid=tuple(float(t) for t in range(10, 17)),
+        d=40.0, D=4.0, Cd=1.0, Cm=1.8
     )
     loads["hs_100yr_pot98_m"] = hs_100
-    pd.DataFrame([loads]).to_csv(out_dir / "stretch_storm_loads_iso_proxy.csv", index=False)
+    pd.DataFrame([loads]).to_csv(out_dir / "stretch_storm_loads_proxy.csv", index=False)
 
     # 3. Clay penetration (14 m spudcan, 50 MN preload, su = 10 + 1.5z kPa, Nc in 6..9)
     clay_df = clay_penetration_depths(preload_MN=50.0, diameter_m=14.0)
