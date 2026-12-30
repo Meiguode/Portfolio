@@ -8,7 +8,6 @@ credentials.json
 __pycache__/
 .ipynb_checkpoints/
 
-
 data/raw/
 data/processed/
 *.tif
@@ -33,3 +32,10 @@ carbon/runs/
 carbon/site/node_modules/
 carbon/site/.next/
 *.bak_*
+
+# Next.js portfolio
+site/node_modules/
+site/.next/
+site/out/
+site/.vercel/
+site/coverage/
