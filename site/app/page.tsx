@@ -118,7 +118,7 @@ export default function HomePage() {
 
       <section className="hello">
         <div className="wrap">
-          <h2>Have a coast, a site or a sea question?</h2>
+          <h2>Let’s discuss your next environmental project.</h2>
           <a className="btn sun" href="mailto:dollarskenita@gmail.com">Email me</a>
         </div>
       </section>
