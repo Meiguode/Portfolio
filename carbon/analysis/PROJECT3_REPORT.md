@@ -7,7 +7,7 @@
 - **Baseline (Coarse):** `run01_coarse` (4,812 active cells, ~9.92 s).
 - **Grid Study:** Coarse, medium, and fine (`407.30 s`, timestep chopping + 9 CNV relaxations) completed; seal/dissolution metrics converge monotonically toward fine while `p1`/`p2` show non-monotonic medium behavior.
 - **Published Benchmark Check (Step 4):** Built-in `pyopmspe11 -c spe11b` plots generated (`spe11b_performance.png`, `spe11b_performance_detailed.png`, `spe11b_sparse_data.png`). *Action item:* digitize/overlay published SPE11B Case B reference curves if external quantitative parity is required for a reviewer.
-- **LHS Ensemble (200 runs):** `100/100` succeeded (`failed=0`), mean wall time `81.81 s` (total `~136.3 min`).
+- **LHS Ensemble (`lhs_1000yr_100_v2`, 100 runs, 1,000-yr SPE11B Case B):** `100/100` succeeded (`failed=0`), mean wall time `81.81 s` (total `~136.3 min`).
 - **Leakage Fraction:** min `3.33%`, P10 `4.28%`, median `5.98%`, P90 `7.18%`, max `9.03%`.
 - **LightGBM Surrogate (30 unseen runs, grouped by run):** R² = `0.8314`, RMSE = `0.00486`, MAE = `0.00373`.
 
