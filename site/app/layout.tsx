@@ -4,14 +4,14 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: {
-    default: "Meiguode — Environmental Research & Computational Practice",
-    template: "%s — Meiguode",
+    default: "Dollars Kenthouky — Environmental Science & Research",
+    template: "%s — Dollars Kenthouky",
   },
   description:
-    "An interdisciplinary portfolio spanning environmental science, geospatial analysis, research, data science and computational modelling.",
+    "Dollars Kenthouky is an environmental researcher working across soil carbon, biogeochemistry, geospatial analysis and computational methods.",
   openGraph: {
-    title: "Meiguode — Environmental Research & Computational Practice",
-    description: "Research, spatial intelligence and computational problem-solving.",
+    title: "Dollars Kenthouky — Environmental Science & Research",
+    description: "Environmental research, spatial analysis and computational practice.",
     type: "website",
   },
 };

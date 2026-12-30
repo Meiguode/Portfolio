@@ -10,7 +10,7 @@ const links = [
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
-  { href: "/capabilities", label: "Capabilities" },
+  { href: "/capabilities", label: "Skills" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -23,9 +23,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="nav-wrap">
-          <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
-            <span className="wordmark-mark">M<span>.</span></span>
-            <span>MEIGUODE<small>RESEARCH · DATA · ENVIRONMENT</small></span>
+          <Link className="wordmark" href="/" onClick={() => setOpen(false)} aria-label="Dollars Kenthouky home">
+            <span className="wordmark-mark">D<span>.</span></span>
+            <span>DOLLARS KENTHOUKY<small>ENVIRONMENT · RESEARCH · DATA</small></span>
           </Link>
           <button className="mobile-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={21} /> : <Menu size={21} />}
@@ -43,12 +43,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main">{children}</main>
       <footer className="site-footer">
         <div className="footer-top">
-          <div><span className="eyebrow light">CURIOUS BY NATURE. RIGOROUS BY DESIGN.</span><h2>Good questions deserve<br /><em>thoughtful methods.</em></h2></div>
-          <a className="round-link" href="https://github.com/Meiguode" target="_blank" rel="noreferrer" aria-label="Visit GitHub profile"><ArrowUpRight /></a>
+          <div><span className="eyebrow light">DOLLARS KENTHOUKY / ENVIRONMENTAL RESEARCH</span><h2>Good questions deserve<br /><em>thoughtful methods.</em></h2></div>
+          <a className="round-link" href="mailto:dollarskenita@gmail.com" aria-label="Email Dollars Kenthouky"><ArrowUpRight /></a>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Meiguode. Built with curiosity.</span>
-          <div><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a><Link href="/contact">Get in touch</Link></div>
+          <span>© {new Date().getFullYear()} Dollars Kenthouky.</span>
+          <div><a href="https://github.com/Meiguode" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/dollars-ita/" target="_blank" rel="noreferrer">LinkedIn</a><Link href="/contact">Contact</Link></div>
         </div>
       </footer>
     </>
